@@ -92,29 +92,14 @@ peça o token, não leia, não grave.
 
 ## 7. Criar a milestone e as issues
 
-1. Milestone `Milestone 0: Fundação`, descrição: "Estrutura do repo, qualidade, testes, CI e
-   operação. Sem funcionalidade de negócio."
-2. Cada issue, com `gh issue create --milestone`, no corpo do formulário de partida:
-
-   ```
-   ### O que
-
-   **Fundação:** <texto do item no checklist>
-
-   **Neste projeto:** <a decisão>
-
-   ### Definições
-
-   <itens que a issue implementa, muda ou toca, ou "Nenhum:" e por quê>
-
-   ### Pronto quando
-
-   <o critério do item, concreto para este projeto>
-   ```
-
-   Issue mãe que só agrupa tem "Pronto quando: todas as sub-issues fechadas". Quando a ordem
-   importa, o "O que" diz "Vem antes de #N".
-3. Ligue as sub-issues à mãe:
-   `gh api repos/<dono>/<repo>/issues/<mãe>/sub_issues -F sub_issue_id=<id da sub-issue>`
-   (o `id` numérico, de `gh api repos/<dono>/<repo>/issues/<número> --jq .id`).
+1. Monte o plano aprovado no passo 4 num JSON, no formato descrito no topo de
+   [criar_issues.py](criar_issues.py): para cada issue, `chave`, `titulo`, `itens` (slugs do
+   checklist), `neste_projeto`, `definicoes`, `pronto_quando`, `depende_de` (chaves) e `mae`
+   (chave ou `null`). As issues vêm na ordem de criação: dependência e mãe antes de quem as cita.
+   `definicoes` traz os itens que a issue implementa, muda ou toca, ou "Nenhum:" e por quê. Issue
+   mãe que só agrupa tem "Todas as sub-issues fechadas." em `pronto_quando`.
+2. `python3 <pasta desta skill>/criar_issues.py <plano.json> --validar` até não acusar erro.
+3. `python3 <pasta desta skill>/criar_issues.py <plano.json>`: cria a milestone `Milestone 0: Fundação`, as issues no
+   formato do formulário de partida (a Fundação vem do checklist), liga as sub-issues à mãe e
+   marca as dependências como "blocked by".
 4. Termine com o link da milestone e a ordem sugerida de execução.
