@@ -1,0 +1,26 @@
+name: Issue
+description: Trabalho a fazer no {{PROJETO}}.
+body:
+  - type: textarea
+    id: o-que
+    attributes:
+      label: O que
+      description: Os itens da entrega.
+    validations:
+      required: true
+  - type: textarea
+    id: definicoes
+    attributes:
+      label: Definições
+      description: >-
+        Itens de docs/definicoes/ (RN, RF, RNF) que a issue implementa, muda ou toca. Se nenhum se
+        aplica, diga "nenhum" e por quê.
+    validations:
+      required: true
+  - type: textarea
+    id: pronto-quando
+    attributes:
+      label: Pronto quando
+      description: O que se observa quando a issue está pronta.
+    validations:
+      required: true

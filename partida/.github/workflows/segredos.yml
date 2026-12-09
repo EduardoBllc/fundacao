@@ -1,0 +1,25 @@
+name: Segredos
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: docker://ghcr.io/gitleaks/gitleaks:v8.30.1
+        # O checkout pertence a outro usuário do container; sem isso o git não lê o repo e
+        # o gitleaks passa com 0 commits.
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: safe.directory
+          GIT_CONFIG_VALUE_0: '*'
+        with:
+          args: git --redact --no-banner --verbose .

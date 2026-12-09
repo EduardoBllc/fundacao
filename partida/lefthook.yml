@@ -1,0 +1,15 @@
+commit-msg:
+  jobs:
+    - name: mensagem
+      run: sh .github/scripts/verificar_commit.sh {1}
+
+pre-push:
+  jobs:
+    - name: branch
+      use_stdin: true
+      run: sh .github/scripts/verificar_branch.sh
+
+pre-commit:
+  jobs:
+    - name: segredos
+      run: gitleaks git --pre-commit --staged --redact --no-banner

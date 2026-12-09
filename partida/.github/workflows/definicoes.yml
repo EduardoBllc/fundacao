@@ -1,0 +1,41 @@
+name: Definições
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  definicoes:
+    # PR do Dependabot não traz a seção.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+
+      - id: verificar
+        # Na issue não há o que barrar: a falha vira comentário no passo seguinte.
+        continue-on-error: ${{ github.event_name == 'issues' }}
+        env:
+          CORPO: ${{ github.event.issue.body || github.event.pull_request.body }}
+        run: python3 .github/scripts/verificar_definicoes.py
+
+      - if: github.event_name == 'issues' && steps.verificar.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO: ${{ github.event.issue.number }}
+          MARCA: '<!-- verificar-definicoes -->'
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/issues/$NUMERO/comments" --paginate \
+            --jq '.[].body' | grep -qF "$MARCA"; then
+            exit 0
+          fi
+          gh issue comment "$NUMERO" --repo "$GITHUB_REPOSITORY" --body "$MARCA
+          Falta a seção \`### Definições\` preenchida: os itens (RN, RF, RNF) que a issue implementa, muda ou toca, ou \"nenhum\" e por quê. Ver \`.agents/rules/definicoes.md\`."
