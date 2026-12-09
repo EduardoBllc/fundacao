@@ -134,18 +134,6 @@ mostra uma página com um componente da biblioteca de UI).
 
 **Costuma não se aplicar quando:** sempre se aplica
 
-### readme-e-onboarding — README e onboarding
-
-**Fundação:** README que leva alguém do clone ao projeto rodando, sem conhecimento prévio. Toda
-mudança de setup atualiza o README no mesmo PR.
-
-**Pronto quando:** uma pessoa nova, seguindo só o README, sobe todos os componentes, o ambiente de
-desenvolvimento e os hooks.
-
-**Depende de:** esqueleto-dos-componentes
-
-**Costuma não se aplicar quando:** sempre se aplica
-
 ## Qualidade
 
 ### qualidade-estatica — Linter, formatter e typechecker estritos
@@ -200,7 +188,7 @@ só oferece o modo de merge escolhido.
 
 **Costuma não se aplicar quando:** sempre se aplica
 
-## Configuração e ambientes
+## Configuração, ambientes e onboarding
 
 ### configuracao-e-segredos — Configuração e segredos
 
@@ -228,6 +216,31 @@ sem compartilhar nada com a produção.
 **Depende de:** configuracao-e-segredos
 
 **Costuma não se aplicar quando:** o projeto não tem serviços de apoio.
+
+### comandos-do-projeto — Comandos do dia a dia
+
+**Fundação:** um ponto de entrada único para as tarefas recorrentes (preparar o ambiente, subir,
+rodar o portão local, testar, migrar), com os mesmos nomes em todos os componentes. README e
+CONTRIBUTING apontam para esses comandos em vez de repetir a sequência.
+
+**Pronto quando:** uma pessoa nova prepara o ambiente e roda o portão local com um comando cada, e
+um comando de ajuda lista os disponíveis.
+
+**Depende de:** esqueleto-dos-componentes, qualidade-estatica, ambiente-de-desenvolvimento
+
+**Costuma não se aplicar quando:** sempre se aplica
+
+### readme-e-onboarding — README e onboarding
+
+**Fundação:** README que leva alguém do clone ao projeto rodando, sem conhecimento prévio. Toda
+mudança de setup atualiza o README no mesmo PR.
+
+**Pronto quando:** uma pessoa nova, seguindo só o README e os comandos do projeto, sobe todos os
+componentes, o ambiente de desenvolvimento e os hooks.
+
+**Depende de:** comandos-do-projeto
+
+**Costuma não se aplicar quando:** sempre se aplica
 
 ## Testes
 
