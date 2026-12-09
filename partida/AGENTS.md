@@ -11,7 +11,7 @@ conteúdo está nas fontes abaixo, não aqui.
 | Ferramentas de agentes (skills, rules, comandos) | `.agents/` |
 | Rules (regras que todo agente segue) | [.agents/rules/](.agents/rules/) |
 | Skills | [.agents/skills/](.agents/skills/) |
-| O que o {{PROJETO}} é | [README.md](README.md) |
+| O que é o projeto | [README.md](README.md) |
 | Fluxo de desenvolvimento (da issue ao merge) | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Definições (glossário, RN, RF, RNF) | [docs/definicoes/](docs/definicoes/) |
 | Trabalho a fazer, pendências e dívidas | issues e milestones do GitHub, nunca arquivos do repo |

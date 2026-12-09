@@ -1,6 +1,6 @@
 ---
 name: executar-issue
-description: Use ao executar uma issue do {{PROJETO}}, do início ao PR pronto para o dono. Também ao criar issues ou sub-issues pela CLI.
+description: Use ao executar uma issue deste repositório, do início ao PR pronto para o dono. Também ao criar issues ou sub-issues pela CLI.
 ---
 
 # Executar uma issue

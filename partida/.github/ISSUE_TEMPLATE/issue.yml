@@ -1,5 +1,5 @@
 name: Issue
-description: Trabalho a fazer no {{PROJETO}}.
+description: Trabalho a fazer no projeto.
 body:
   - type: textarea
     id: o-que

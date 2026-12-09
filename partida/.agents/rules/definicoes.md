@@ -1,6 +1,6 @@
 # Definições
 
-`docs/definicoes/` é a especificação do {{PROJETO}}. O código e os testes implementam as definições,
+`docs/definicoes/` é a especificação do projeto. O código e os testes implementam as definições,
 nunca o contrário.
 
 - **Só o dono muda uma definição.** Nunca altere `docs/definicoes/` sem que o dono peça ou aprove a

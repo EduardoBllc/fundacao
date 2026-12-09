@@ -1,4 +1,4 @@
-# Contribuindo com o {{PROJETO}}
+# {{PROJETO}}: como contribuir
 
 O caminho de uma mudança, da issue ao merge. Vale para pessoas e agentes de IA. Como preparar o
 ambiente está no [README](README.md).

@@ -1,3 +1,3 @@
 # Glossário
 
-<!-- Formato: - **Termo**: o que ele significa no {{PROJETO}}. -->
+<!-- Formato: - **Termo**: o que ele significa no projeto. -->
