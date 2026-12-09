@@ -292,6 +292,20 @@ branch principal recusa merge sem aprovação ou com check vermelho.
 **Costuma não se aplicar quando:** sem agentes nem automações que abram PR, a identidade própria
 não se aplica; a proteção da branch sempre se aplica.
 
+### revisao-automatica — Revisão automática de PR
+
+**Fundação:** todo PR recebe uma revisão automática por IA contra as regras, o fluxo e as
+definições do projeto, com apontamentos na linha e um veredito no fim. A revisão não bloqueia o
+merge e não altera arquivos. A credencial do revisor fica nos segredos da plataforma, gravada
+pelo dono, nunca passando por um agente.
+
+**Pronto quando:** um PR aberto recebe os apontamentos e o comentário de veredito, e o dono
+consegue pedir uma nova revisão por comentário.
+
+**Depende de:** ci, definicoes, padrao-agents
+
+**Costuma não se aplicar quando:** não há conta ou orçamento para o revisor de IA.
+
 ## Banco de dados
 
 ### banco-de-dados — Banco, acesso e migrações

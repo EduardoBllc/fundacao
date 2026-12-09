@@ -73,11 +73,24 @@ Siga só com a aprovação.
    | `{{PORTAO_LOCAL}}` | bloco `sh` com os comandos de verificação decididos, por componente |
 
    Ao fim, `grep -rnE '\{\{[A-Z_]+\}\}' .` não encontra nada.
-3. Crie o `README.md` se não existir: título e a frase do passo 2.
-4. Grave os itens de definição aprovados em `docs/definicoes/`.
-5. Commit `chore: arquivos de partida da fundação`. Pergunte antes do push.
+3. Item `revisao-automatica` descartado: apague `.github/workflows/revisao.yml`.
+4. Crie o `README.md` se não existir: título e a frase do passo 2.
+5. Grave os itens de definição aprovados em `docs/definicoes/`.
+6. Commit `chore: arquivos de partida da fundação`. Pergunte antes do push.
 
-## 6. Criar a milestone e as issues
+## 6. Revisão automática
+
+Só se o item `revisao-automatica` se aplica. Credencial nunca passa pela sessão do agente: não
+peça o token, não leia, não grave.
+
+1. Peça ao dono que rode, no terminal dele e fora da sessão:
+   `claude setup-token` e depois `gh secret set CLAUDE_CODE_OAUTH_TOKEN`, que pede o valor sem
+   ecoar.
+2. Confira só o nome com `gh secret list`.
+3. Se o projeto tem bot ou app de agente abrindo PRs:
+   `gh variable set AGENTE_APP_SLUG --body <slug do app>`.
+
+## 7. Criar a milestone e as issues
 
 1. Milestone `Milestone 0: Fundação`, descrição: "Estrutura do repo, qualidade, testes, CI e
    operação. Sem funcionalidade de negócio."
