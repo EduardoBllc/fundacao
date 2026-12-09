@@ -99,7 +99,7 @@ peça o token, não leia, não grave.
    `definicoes` traz os itens que a issue implementa, muda ou toca, ou "Nenhum:" e por quê. Issue
    mãe que só agrupa tem "Todas as sub-issues fechadas." em `pronto_quando`.
 2. `python3 <pasta desta skill>/criar_issues.py <plano.json> --validar` até não acusar erro.
-3. `python3 <pasta desta skill>/criar_issues.py <plano.json>`: cria a milestone `Milestone 0: Fundação`, as issues no
-   formato do formulário de partida (a Fundação vem do checklist), liga as sub-issues à mãe e
-   marca as dependências como "blocked by".
+3. `python3 <pasta desta skill>/criar_issues.py <plano.json>`: cria a milestone
+   `Milestone 0: Fundação`, as issues no formato do formulário de partida (a Fundação vem do
+   checklist), liga as sub-issues à mãe e marca as dependências como "blocked by".
 4. Termine com o link da milestone e a ordem sugerida de execução.
