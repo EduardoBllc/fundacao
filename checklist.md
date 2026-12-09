@@ -99,17 +99,6 @@ sem instrução extra.
 
 **Costuma não se aplicar quando:** ninguém usa agentes de IA no projeto.
 
-### estrutura-do-repositorio — Um workspace por componente
-
-**Fundação:** estrutura do repositório com um workspace por componente, cada um com gerenciador de
-pacotes, lock e ambiente próprios.
-
-**Pronto quando:** cada componente definido tem sua pasta, seu manifesto e seu lock versionado.
-
-**Depende de:** definicoes
-
-**Costuma não se aplicar quando:** sempre se aplica (projeto de um componente só tem um workspace).
-
 ### runtime-e-gerenciador-fixados — Runtime e gerenciador de pacotes fixados
 
 **Fundação:** versão do runtime e do gerenciador de pacotes de cada componente fixada em arquivo
@@ -118,7 +107,7 @@ do repositório, lida pelas ferramentas e pelo CI sem ser repetida em outro luga
 **Pronto quando:** um clone novo, seguindo o README, chega às versões certas e instala as
 dependências sem erro.
 
-**Depende de:** estrutura-do-repositorio
+**Depende de:** definicoes
 
 **Costuma não se aplicar quando:** sempre se aplica
 
