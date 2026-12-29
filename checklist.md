@@ -279,13 +279,15 @@ lista os itens sem teste.
 
 ### ci — Integração contínua
 
-**Fundação:** CI que roda no push na branch principal e no PR as mesmas verificações dos hooks e
-do portão local, mais os testes: um check por passo, em paralelo, disparado só quando o componente
-muda, com as versões de runtime lidas do repositório. O CI também barra issue e PR sem a seção de
-definições e nunca toca o ambiente de produção.
+**Fundação:** CI que roda no PR as mesmas verificações dos hooks e do portão local, mais os testes,
+sem repetir na branch principal o que já passou no PR. As verificações de um componente ficam numa
+execução só, disparada só quando ele muda, com o resultado de cada uma visível mesmo se outra falhar
+e as versões de runtime lidas do repositório. O CI também barra issue e PR sem a seção de definições
+e nunca toca o ambiente de produção.
 
-**Pronto quando:** um PR que mexe num componente mostra um check por passo, cada um vermelho se o
-seu passo falhar, e um PR sem Definições é barrado.
+**Pronto quando:** um PR que mexe num componente roda uma execução só para ele, que fica vermelha se
+qualquer verificação falhar e mostra o resultado de todas; o merge não dispara as verificações de
+novo; e um PR sem Definições é barrado.
 
 **Depende de:** qualidade-estatica, test-runners, padrao-de-commits-e-branches
 
@@ -294,11 +296,12 @@ seu passo falhar, e um PR sem Definições é barrado.
 ### protecao-da-branch-principal — Identidade de agentes e proteção da branch
 
 **Fundação:** automações e agentes agem na plataforma com identidade própria (conta de bot ou
-app), nunca com a do dono, e sem permissão de merge. A branch principal exige PR, checks verdes e
-aprovação do dono do código; a pasta de definições tem o dono como responsável obrigatório.
+app), nunca com a do dono, e sem permissão de merge. A branch principal exige PR atualizado com ela,
+checks verdes e aprovação do dono do código; a pasta de definições tem o dono como responsável
+obrigatório.
 
 **Pronto quando:** um PR de agente sai com a identidade própria, o dono consegue aprová-lo, e a
-branch principal recusa merge sem aprovação ou com check vermelho.
+branch principal recusa merge sem aprovação, com check vermelho ou de branch desatualizada.
 
 **Depende de:** padrao-agents, definicoes, ci
 
