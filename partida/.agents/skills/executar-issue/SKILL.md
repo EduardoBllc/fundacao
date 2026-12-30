@@ -48,7 +48,8 @@ ambiente de produção; onde testes, migrações e experimentos rodam está nos
 ## 4. PR
 
 1. Push e PR com o corpo no formato do [template](../../../.github/pull_request_template.md),
-   incluindo **Definições**, e título no formato do commit (passo 7). Não espere o dono pedir.
+   incluindo **Definições**, e título no formato do commit (CONTRIBUTING, passo 7). Não
+   espere o dono pedir.
 2. Acompanhe os checks em segundo plano, sem polling no turno. Os checks levam alguns segundos para
    aparecer, e o `--watch` termina tanto no verde quanto no vermelho:
    `for i in $(seq 60); do [ -n "$(gh pr checks <PR> --json name -q '.[].name' 2>/dev/null)" ] && break; sleep 5; done; gh pr checks <PR> --watch; gh pr view <PR> --json mergeable,mergeStateStatus`.
@@ -62,7 +63,9 @@ ambiente de produção; onde testes, migrações e experimentos rodam está nos
    veredito não for `aprovaria`, atenda cada apontamento como na seção 5 e peça nova revisão, sem
    perguntar ao dono: `gh pr comment <PR> --body "@claude review"`. Em PR aberto pelo bot de agente
    não peça: o push já dispara a revisão. A revisão pedida por comentário não aparece nos checks do
-   PR: espere, em segundo plano, o novo resumo nos comentários.
+   PR: espere o novo resumo em segundo plano, por até 10 minutos:
+   `for i in $(seq 60); do [ "$(gh pr view <PR> --json comments -q '[.comments[].body | select(contains("**Veredito:**"))] | length')" -gt <resumos antes do pedido> ] && break; sleep 10; done`.
+   Nenhum resumo novo depois disso: a revisão falhou ou não disparou; relate ao dono.
 6. Pare no 3º resumo da Revisão IA, contando o da abertura do PR, ou quando atender um apontamento
    exigir uma decisão do dono. Relate o que ficou pendente.
 7. O trabalho só está pronto quando o PR está sem conflito, com os checks verdes e, se há Revisão
@@ -73,7 +76,7 @@ ambiente de produção; onde testes, migrações e experimentos rodam está nos
 
 Pedido do dono ou apontamento da Revisão IA no PR: ajuste como `fixup` do commit que ele corrige,
 autosquash, `git push --force-with-lease`, responda na thread o que mudou (ou por que não mudou) e
-resolva-a (passo 8). Depois, acompanhe os checks como no passo 4.
+resolva-a (CONTRIBUTING, passo 8). Depois, acompanhe os checks e a Revisão IA como na seção 4.
 
 ## 6. Depois do merge
 
