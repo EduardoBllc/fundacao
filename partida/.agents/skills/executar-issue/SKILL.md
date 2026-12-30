@@ -58,15 +58,22 @@ ambiente de produção; onde testes, migrações e experimentos rodam está nos
    e faça o mesmo push.
 4. Pare e relate ao dono quando a causa estiver fora do escopo da issue, quando resolver exigir
    uma decisão dele ou depois de 3 rodadas sem ficar verde.
-5. O trabalho só está pronto quando o PR está sem conflito e com os checks verdes. Diga isso ao
-   dono com o link do PR.
-6. **Nunca faça merge.** O merge é do dono.
+5. **Revisão IA**, se o repo tem o workflow dela: leia o resumo e os apontamentos na linha. Se o
+   veredito não for `aprovaria`, atenda cada apontamento como na seção 5 e peça nova revisão, sem
+   perguntar ao dono: `gh pr comment <PR> --body "@claude review"`. Em PR aberto pelo bot de agente
+   não peça: o push já dispara a revisão. A revisão pedida por comentário não aparece nos checks do
+   PR: espere, em segundo plano, o novo resumo nos comentários.
+6. Pare no 3º resumo da Revisão IA, contando o da abertura do PR, ou quando atender um apontamento
+   exigir uma decisão do dono. Relate o que ficou pendente.
+7. O trabalho só está pronto quando o PR está sem conflito, com os checks verdes e, se há Revisão
+   IA, com `**Veredito:** aprovaria` no último resumo. Diga isso ao dono com o link do PR.
+8. **Nunca faça merge.** O merge é do dono.
 
 ## 5. Revisão
 
-Pedido do dono no PR: ajuste como `fixup` do commit que ele corrige, autosquash,
-`git push --force-with-lease`, responda na thread o que mudou (ou por que não mudou) e resolva-a
-(passo 8). Depois, acompanhe os checks como no passo 4.
+Pedido do dono ou apontamento da Revisão IA no PR: ajuste como `fixup` do commit que ele corrige,
+autosquash, `git push --force-with-lease`, responda na thread o que mudou (ou por que não mudou) e
+resolva-a (passo 8). Depois, acompanhe os checks como no passo 4.
 
 ## 6. Depois do merge
 

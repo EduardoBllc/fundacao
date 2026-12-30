@@ -90,7 +90,9 @@ uma issue nova exige o campo Definições e um PR novo abre com o template.
 fluxo de desenvolvimento e acrescentando só o que é próprio de agente: cópia de trabalho isolada
 por issue, itens de definição registrados antes de codar, reavaliar se a issue deve ser separada,
 escolhas com alternativa levadas ao dono uma por vez, portão local, acompanhamento dos checks sem
-polling, limite de rodadas de correção, nunca fazer merge e limpeza depois do merge.
+polling, apontamentos da revisão automática atendidos e nova revisão pedida pelo próprio agente até
+o veredito favorável, limite de rodadas de correção e de revisão, nunca fazer merge e limpeza depois
+do merge.
 
 **Pronto quando:** um agente, recebendo só o número de uma issue, segue o fluxo até o PR pronto
 sem instrução extra.
@@ -316,7 +318,7 @@ merge e não altera arquivos. A credencial do revisor fica nos segredos da plata
 pelo dono, nunca passando por um agente.
 
 **Pronto quando:** um PR aberto recebe os apontamentos e o comentário de veredito, e o dono
-consegue pedir uma nova revisão por comentário.
+e o agente que executa a issue conseguem pedir uma nova revisão.
 
 **Depende de:** ci, definicoes, padrao-agents
 
