@@ -50,27 +50,32 @@ ambiente de produção; onde testes, migrações e experimentos rodam está nos
 1. Push e PR com o corpo no formato do [template](../../../.github/pull_request_template.md),
    incluindo **Definições**, e título no formato do commit (CONTRIBUTING, passo 7). Não
    espere o dono pedir.
-2. Acompanhe os checks em segundo plano, sem polling no turno. Os checks levam alguns segundos para
+2. Em seguida, deixe em segundo plano a espera pelo merge, uma por PR. O minuto de folga é para o
+   GitHub apagar a branch remota e fechar a issue:
+   `until s=$(gh pr view <PR> --json state -q .state) && [ "$s" != OPEN ]; do gh event listen --resource <URL do PR> --event com.github.pull_request.state.changed.v1 --timeout 10m; sleep 60; done >/dev/null 2>&1; echo "$s"`.
+   Terminou com `MERGED`: siga a seção 6, sem esperar o dono avisar. Com `CLOSED`: relate ao dono e
+   não apague nada.
+3. Acompanhe os checks em segundo plano, sem polling no turno. Os checks levam alguns segundos para
    aparecer, e o `--watch` termina tanto no verde quanto no vermelho:
    `for i in $(seq 60); do [ -n "$(gh pr checks <PR> --json name -q '.[].name' 2>/dev/null)" ] && break; sleep 5; done; gh pr checks <PR> --watch; gh pr view <PR> --json mergeable,mergeStateStatus`.
    Nenhum check depois disso: o workflow não disparou; relate ao dono.
-3. Check vermelho: corrija como `fixup`, faça autosquash e `git push --force-with-lease`, e
+4. Check vermelho: corrija como `fixup`, faça autosquash e `git push --force-with-lease`, e
    acompanhe de novo. Conflito com a `main`: `git fetch origin`, rebase em `origin/main`, resolva
    e faça o mesmo push.
-4. Pare e relate ao dono quando a causa estiver fora do escopo da issue, quando resolver exigir
+5. Pare e relate ao dono quando a causa estiver fora do escopo da issue, quando resolver exigir
    uma decisão dele ou depois de 3 rodadas sem ficar verde.
-5. **Revisão IA**, se o repo tem o workflow dela: leia o resumo e os apontamentos na linha. Se o
+6. **Revisão IA**, se o repo tem o workflow dela: leia o resumo e os apontamentos na linha. Se o
    veredito não for `aprovaria`, atenda cada apontamento como na seção 5 e peça nova revisão, sem
    perguntar ao dono: `gh pr comment <PR> --body "@claude review"`. Em PR aberto pelo bot de agente
    não peça: o push já dispara a revisão. A revisão pedida por comentário não aparece nos checks do
    PR: espere o novo resumo em segundo plano, por até 10 minutos:
    `for i in $(seq 60); do [ "$(gh pr view <PR> --json comments -q '[.comments[].body | select(contains("**Veredito:**"))] | length')" -gt <resumos antes do pedido> ] && break; sleep 10; done`.
    Nenhum resumo novo depois disso: a revisão falhou ou não disparou; relate ao dono.
-6. Pare no 3º resumo da Revisão IA, contando o da abertura do PR, ou quando atender um apontamento
+7. Pare no 3º resumo da Revisão IA, contando o da abertura do PR, ou quando atender um apontamento
    exigir uma decisão do dono. Relate o que ficou pendente.
-7. O trabalho só está pronto quando o PR está sem conflito, com os checks verdes e, se há Revisão
+8. O trabalho só está pronto quando o PR está sem conflito, com os checks verdes e, se há Revisão
    IA, com `**Veredito:** aprovaria` no último resumo. Diga isso ao dono com o link do PR.
-8. **Nunca faça merge.** O merge é do dono.
+9. **Nunca faça merge.** O merge é do dono.
 
 ## 5. Revisão
 
@@ -80,9 +85,12 @@ resolva-a (CONTRIBUTING, passo 8). Depois, acompanhe os checks e a Revisão IA c
 
 ## 6. Depois do merge
 
+Comece quando a espera da seção 4 terminar com `MERGED` ou quando o dono avisar do merge.
+
 1. Confirme que o conteúdo está na `main`: com rebase merge os SHAs mudam, então compare
    conteúdo (`git fetch origin && git diff origin/main <branch>` vazio), não ancestralidade.
-2. Remova a worktree e a branch local. A remota o GitHub apaga no merge.
+2. Remova a worktree e a branch local. A remota o GitHub apaga no merge. Com mudança
+   não commitada na worktree, não force a remoção: relate ao dono.
 3. Se era a última sub-issue aberta de uma issue mãe, feche a mãe.
 
 ## Criar issue pela CLI

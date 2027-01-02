@@ -91,11 +91,11 @@ fluxo de desenvolvimento e acrescentando só o que é próprio de agente: cópia
 por issue, itens de definição registrados antes de codar, reavaliar se a issue deve ser separada,
 escolhas com alternativa levadas ao dono uma por vez, portão local, acompanhamento dos checks sem
 polling, apontamentos da revisão automática atendidos e nova revisão pedida pelo próprio agente até
-o veredito favorável, limite de rodadas de correção e de revisão, nunca fazer merge e limpeza depois
-do merge.
+o veredito favorável, limite de rodadas de correção e de revisão, nunca fazer merge e limpeza
+disparada pelo próprio merge.
 
 **Pronto quando:** um agente, recebendo só o número de uma issue, segue o fluxo até o PR pronto
-sem instrução extra.
+sem instrução extra e, feito o merge, limpa a cópia de trabalho sem o dono avisar.
 
 **Depende de:** padrao-agents, fluxo-de-desenvolvimento
 
